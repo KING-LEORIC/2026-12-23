@@ -139,7 +139,7 @@ def audit_inputs(config, out):
 
     s, u, sm, um, catalog, collection = check_bundle(config)
     measured = input_files(config)
-    # Manifest 기록 행 수와 실제 CSV 측정 행 수 불일치 차단
+    # Manifest 기록 행 수와 실제 CSV 측정  행 수 불일치 차단
     require(measured["structured_rows"] == sm["processed_rows"], "정형 건수 불일치")
     counts = {
         "source_files": len(
