@@ -1,6 +1,30 @@
-"""1교시 실행 진입점. 난이도 폴더에서 실행하세요."""
-from pathlib import Path
+# 파이썬 모듈 탐색 경로 동적 추가를 위한 표준 라이브러리 로드
+# - sys : 실행 시점 sys.path에 상위 패키지 경로 등록
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+
+# OS 독립적인 절대 경로 계산을 위한 표준 라이브러리 로드
+# - Path : 현재 스크립트 기준 상위 디렉터리 경로 안전 계산
+from pathlib import Path
+
+# 난이도 폴더 하위 어디서 실행해도 common 패키지 import 가능하도록 상위 루트 등록
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+# 공통 CLI 실행 진입점 로드
+# - main : 모드 인자("audit")에 맞는 입력 검증 파이프라인 호출 및 종료 코드 반환
 from common.cli import main
-if __name__=='__main__': raise SystemExit(main('audit'))
+
+"""
+1교시 입력 감사 CLI 실행 진입점
+- 상위 공통 패키지 경로를 보정한 뒤 audit 모드로 입력 무결성 검증 실행
+"""
+
+# 직접 실행 시에만 audit 파이프라인 구동하고 종료 코드를 셸에 그대로 전달
+if __name__ == "__main__":
+    raise SystemExit(main("audit"))
+
+
+"""
+모듈 평가 및 설계 의도
+- 실행 위치에 따른 ModuleNotFoundError 방지를 위해 경로 보정 후 common.cli import 수행
+- 비즈니스 로직을 포함하지 않는 얇은 진입점으로 유지해 CLI 일관성과 재사용성 확보
+"""
